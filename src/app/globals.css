@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Palette: "monsoon night".
+ * A deep indigo sky with marigold as the one warm signal colour (the yellow
+ * of Dhaka's rickshaw art) and a cool tide teal for data.
+ * Dark is the default; .light switches every token.
+ */
+:root {
+  --ink: #0d1530;
+  --raised: #141e3d;
+  --sunken: #0a1127;
+  --line: rgb(226 231 245 / 0.11);
+  --line-strong: rgb(226 231 245 / 0.22);
+  --fg: #e8ebf5;
+  --muted: #9ba5c2;
+  --signal: #f4b942;
+  --signal-text: #f6c45f;
+  --on-signal: #1a1406;
+  --tide: #6fd3c4;
+  --heat-0: rgb(226 231 245 / 0.07);
+  --heat-1: #1f5a5e;
+  --heat-2: #2f8f8a;
+  --heat-3: #4fc0b2;
+  --heat-4: #9ef0e2;
+  --glow: rgb(244 185 66 / 0.16);
+  --glow-2: rgb(111 211 196 / 0.12);
+  color-scheme: dark;
+}
+
+:root.light {
+  --ink: #eef1f8;
+  --raised: #ffffff;
+  --sunken: #e3e8f3;
+  --line: rgb(20 26 51 / 0.12);
+  --line-strong: rgb(20 26 51 / 0.24);
+  --fg: #141a33;
+  --muted: #535d7b;
+  --signal: #f4b942;
+  --signal-text: #93580a;
+  --on-signal: #1a1406;
+  --tide: #0f7469;
+  --heat-0: rgb(20 26 51 / 0.07);
+  --heat-1: #b6e6dd;
+  --heat-2: #6fc9b9;
+  --heat-3: #2b9c8c;
+  --heat-4: #0f6359;
+  --glow: rgb(244 185 66 / 0.28);
+  --glow-2: rgb(15 116 105 / 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
+  --color-on-signal: var(--on-signal);
+  --color-tide: var(--tide);
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Display type: condensed width and tight tracking for the big moments. */
+.type-display {
+  font-variation-settings: "wdth" 78;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+
+.type-heading {
+  font-variation-settings: "wdth" 85;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.prose-measure {
+  max-width: 62ch;
+}
+
+/* Soft grain so large flat areas don't band. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
