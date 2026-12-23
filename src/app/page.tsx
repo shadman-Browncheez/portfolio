@@ -1,11 +1,11 @@
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
-import { GitHubActivity } from "@/components/github-activity";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SkillGlobe } from "@/components/skill-globe";
 import { Skills } from "@/components/skills";
 
 export default function Home() {
@@ -17,11 +17,15 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
-        <GitHubActivity />
         <Experience />
-        <Contact />
+        <div className="end">
+          <Contact />
+        </div>
       </main>
-      <SiteFooter />
+      <div className="foot">
+        <SiteFooter />
+      </div>
+      <SkillGlobe />
     </>
   );
 }

@@ -6,15 +6,15 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogAlt = `${profile.name}, ${profile.role.toLowerCase()} in Dhaka`;
 
 /**
- * Loads a static Bricolage Grotesque instance from Google Fonts for the share
+ * Loads a static font file from Google Fonts for the share
  * image. Returns null on failure so the image still renders with the default font.
  */
-async function loadFont(axes: string): Promise<ArrayBuffer | null> {
+async function loadFont(family: string): Promise<ArrayBuffer | null> {
   "use cache";
   cacheLife("max");
   try {
     const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@${axes}`,
+      `https://fonts.googleapis.com/css2?family=${family}`,
       { signal: AbortSignal.timeout(8000) },
     ).then((r) => r.text());
     const url = css.match(/src: url\((.+?\.ttf)\)/)?.[1];
@@ -27,7 +27,7 @@ async function loadFont(axes: string): Promise<ArrayBuffer | null> {
 }
 
 export async function renderShareImage() {
-  const [display, text] = await Promise.all([loadFont("96,75,700"), loadFont("24,100,400")]);
+  const [display, text] = await Promise.all([loadFont("Unbounded:wght@700"), loadFont("Figtree:wght@400")]);
   const fonts = [
     ...(display ? [{ name: "Display", data: display, weight: 700 as const, style: "normal" as const }] : []),
     ...(text ? [{ name: "Text", data: text, weight: 400 as const, style: "normal" as const }] : []),
@@ -44,8 +44,8 @@ export async function renderShareImage() {
           justifyContent: "space-between",
           padding: "72px 80px",
           background:
-            "radial-gradient(circle at 88% 12%, rgba(244,185,66,0.30), transparent 45%), radial-gradient(circle at 0% 100%, rgba(111,211,196,0.18), transparent 50%), #0d1530",
-          color: "#e8ebf5",
+            "radial-gradient(circle at 88% 12%, rgba(56,182,255,0.32), transparent 45%), radial-gradient(circle at 0% 100%, rgba(40,110,200,0.22), transparent 50%), #050a14",
+          color: "#eef4ff",
           fontFamily: "Text",
         }}
       >
@@ -55,8 +55,8 @@ export async function renderShareImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#f4b942",
-              color: "#1a1406",
+              background: "#38b6ff",
+              color: "#03101d",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -67,29 +67,30 @@ export async function renderShareImage() {
           >
             {profile.initials}
           </div>
-          <div style={{ fontSize: 28, color: "#9ba5c2" }}>sadabshadman.com</div>
+          <div style={{ fontSize: 28, color: "#a3b2cc" }}>sadabshadman.com</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               fontFamily: "Display",
-              fontSize: 176,
+              fontSize: 112,
               fontWeight: 700,
-              letterSpacing: -5,
-              lineHeight: 0.9,
+              letterSpacing: -3,
+              lineHeight: 1,
             }}
           >
             {profile.name}
           </div>
-          <div style={{ marginTop: 30, fontSize: 38, color: "#e8ebf5" }}>
+          <div style={{ marginTop: 30, fontSize: 38, color: "#eef4ff" }}>
             Full-stack web developer: React, Next.js, Node.js, NestJS
           </div>
-          <div style={{ marginTop: 12, fontSize: 28, color: "#9ba5c2" }}>
-            {`Web developer at ${profile.company}, Dhaka, Bangladesh`}
+          <div style={{ marginTop: 12, fontSize: 28, color: "#a3b2cc" }}>
+            {profile.location}
           </div>
         </div>
       </div>
     ),
-    { ...ogSize, fonts },
+    // An empty list would leave the image without any font, so fall back to the built-in one.
+    { ...ogSize, fonts: fonts.length ? fonts : undefined },
   );
 }
