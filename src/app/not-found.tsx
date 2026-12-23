@@ -4,12 +4,12 @@ export default function NotFound() {
   return (
     <main id="main" className="grid min-h-dvh place-items-center px-6 text-center">
       <div>
-        <p className="type-display text-[8rem] font-bold text-signal-text">404</p>
-        <h1 className="type-heading mt-4 text-3xl font-semibold text-fg">This page doesn&apos;t exist</h1>
-        <p className="mt-3 text-muted">The link may be old or mistyped.</p>
+        <p className="text-[7rem] leading-none text-[var(--hot)] [font-family:var(--font-display)]">404</p>
+        <h1 className="mt-6! text-3xl">This page doesn&apos;t exist</h1>
+        <p className="mt-3 text-[var(--dim)]">The link may be old or mistyped.</p>
         <Link
           href="/"
-          className="mt-8 inline-block rounded-full bg-signal px-6 py-3 font-medium text-on-signal"
+          className="btn go mt-8"
         >
           Go to the homepage
         </Link>

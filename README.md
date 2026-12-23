@@ -2,36 +2,21 @@
 
 Personal portfolio of **Sadab Shadman**, full-stack web developer in Dhaka.
 
-Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4,
-Motion and Lucide icons.
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and Tailwind CSS 4.
 
 ## What's inside
 
 | Section | Source of the content |
 |---|---|
-| Hero, About, Skills, Experience | `src/content/profile.ts` |
-| Selected work | `src/content/profile.ts`, with live stars, forks and update dates from the GitHub API |
-| On GitHub | Live from the GitHub API (`src/lib/github.ts`), cached for an hour |
+| Name, contact details, SEO text | `src/content/profile.ts` |
+| Skills, projects, reports, figures, timeline | `src/content/portfolio.ts` |
+| Hero and About text | `src/components/hero.tsx`, `src/components/about.tsx` |
+| Photos | `public/photos/` |
 | Contact form | `src/app/api/contact/route.ts`, sends email through [Resend](https://resend.com) |
 
-Everything on the page comes from the public GitHub profile and repository READMEs. To change any
-text, edit `src/content/profile.ts`; you don't need to touch the components.
-
-### Add your photo
-
-1. Save a square or portrait photo as `public/portrait.jpg` (at least 600 px wide).
-2. In `src/content/profile.ts`, set `portrait: "/portrait.jpg"`.
-
-Until then the hero shows a monogram placeholder.
-
-### GitHub data and fallbacks
-
-- `getGitHubData()` fetches your profile, repositories and contribution calendar, and caches the
-  result for an hour (`"use cache"` + `cacheLife("hours")`). The homepage stays static and fast.
-- Without `GITHUB_TOKEN`, it uses the public API (60 requests an hour) and a public mirror for the
-  contribution calendar. With a token, it calls GitHub's GraphQL API directly.
-- If GitHub can't be reached, the site shows the snapshot in `src/content/github-snapshot.json`
-  and says so under the activity section. Refresh the snapshot occasionally if you like.
+The skill globe floats over the hero photo, follows the scroll to the About photo and bursts into
+the skills grid. That motion lives in `src/lib/page-effects.ts` and is reduced for visitors who
+ask their device for less motion. Projects stay folded until someone presses "Show all projects".
 
 ## Run it locally
 
@@ -50,7 +35,6 @@ Other scripts: `npm run build` (production build), `npm start` (serve the build)
 | Name | Required | What it does |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL, e.g. `https://sadabshadman.com`. Used for SEO tags, the sitemap and share images. |
-| `GITHUB_TOKEN` | Optional | Raises the GitHub rate limit and loads contributions directly. A fine-grained token with **no permissions** is enough (public data only). |
 | `RESEND_API_KEY` | For the contact form | Without it, the form tells visitors to email you directly. |
 | `CONTACT_TO_EMAIL` | Optional | Inbox that receives messages. Defaults to the email in `profile.ts`. |
 | `CONTACT_FROM_EMAIL` | For the contact form | Sender on a domain verified in Resend, e.g. `Portfolio <hello@sadabshadman.com>`. |
@@ -72,7 +56,7 @@ Secrets are only read on the server. Never prefix them with `NEXT_PUBLIC_`, and 
    Next.js settings.
 3. Under **Settings > Environment Variables**, add the variables from the table above for the
    Production environment, then redeploy.
-4. Open the `*.vercel.app` URL and check every section, the theme toggle and the contact form.
+4. Open the `*.vercel.app` URL and check every section and the contact form.
 
 ## Connect your custom domain
 
@@ -113,7 +97,7 @@ After the domain is live, paste the URL into
 
 ## Other hosts
 
-The site needs a Node.js runtime for the contact form and the hourly GitHub refresh.
+The site needs a Node.js runtime for the contact form.
 
 - **Netlify**: import the repository; Netlify detects Next.js and installs its runtime
   automatically. Add the same environment variables, then add the domain under
@@ -126,16 +110,16 @@ The site needs a Node.js runtime for the contact form and the hourly GitHub refr
 ```
 src/
   app/
-    layout.tsx            fonts, metadata, theme script, JSON-LD
+    layout.tsx            fonts, metadata, JSON-LD
     page.tsx              the one-page layout
+    globals.css           colours and fonts
+    portfolio.css         section styles
     api/contact/route.ts  contact form endpoint
     opengraph-image.tsx   generated share image (also twitter-image.tsx)
     icon.svg, apple-icon.tsx, manifest.ts, robots.ts, sitemap.ts
   components/             one file per section, plus small client pieces
-  content/
-    profile.ts            all written content
-    github-snapshot.json  offline fallback for GitHub data
+  content/                all editable content and the skill logos
   lib/
-    github.ts             GitHub API, caching and fallbacks
+    page-effects.ts       skill globe, progress bar, nav and counters
     og.tsx                share image renderer
 ```

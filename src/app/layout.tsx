@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Figtree, Unbounded } from "next/font/google";
 import { profile, site, socials } from "@/content/profile";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  display: "swap",
-});
+const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], display: "swap" });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -53,18 +49,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d1530" },
-    { media: "(prefers-color-scheme: light)", color: "#eef1f8" },
-  ],
-  colorScheme: "dark light",
+  themeColor: "#050a14",
+  colorScheme: "dark",
 };
-
-/**
- * Applies the saved theme before first paint so there is no flash.
- * Dark is the default; a saved choice or a light OS preference wins.
- */
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}if(t==='light'){document.documentElement.classList.add('light')}}catch(e){}})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -89,18 +76,17 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={bricolage.variable} suppressHydrationWarning>
+    <html lang="en" className={`${unbounded.variable} ${figtree.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-dvh antialiased">
+      <body className="antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-on-signal"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--hot)] focus:px-4 focus:py-2 focus:text-black"
         >
           Skip to content
         </a>
